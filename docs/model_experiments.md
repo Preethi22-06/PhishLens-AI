@@ -35,3 +35,83 @@
 The Logistic Regression baseline achieves 92% accuracy. However, phishing recall is approximately 85.89%, meaning some phishing URLs are missed.
 
 Further evaluation and comparison with tree-based models are required.
+## Experiment 2: Random Forest
+
+**Dataset:** PhiUSIIL  
+**Features:** 6 URL-based features  
+**Training split:** 80%  
+**Testing split:** 20%  
+**Random state:** 42  
+**Trees:** 100
+
+### Results
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 94% |
+| Phishing Precision | 96% |
+| Phishing Recall | 89% |
+| Phishing F1-score | 93% |
+
+**Confusion Matrix**
+
+| | Predicted Legitimate | Predicted Phishing |
+|---|---:|---:|
+| Actual Legitimate | 26,298 | 672 |
+| Actual Phishing | 2,202 | 17,902 |
+
+## Experiment 3: XGBoost
+
+**Dataset:** PhiUSIIL  
+**Features:** 6 URL-based features  
+**Training split:** 80%  
+**Testing split:** 20%  
+**Random state:** 42  
+**Estimators:** 100  
+**Maximum depth:** 6  
+**Learning rate:** 0.1
+
+### Results
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 93.90% |
+| Phishing Precision | 96% |
+| Phishing Recall | 89% |
+| Phishing F1-score | 93% |
+
+**Confusion Matrix**
+
+| | Predicted Legitimate | Predicted Phishing |
+|---|---:|---:|
+| Actual Legitimate | 26,291 | 679 |
+| Actual Phishing | 2,191 | 17,913 |
+
+### Observation
+
+Random Forest and XGBoost perform similarly on this test split. XGBoost produces 11 fewer false negatives than Random Forest. Further evaluation is required before selecting a final model.
+### Domain-Based Evaluation
+
+To evaluate generalization on unseen hostnames, I used `StratifiedGroupKFold` with five folds. This ensured that the same hostname did not appear in both training and testing sets while maintaining similar class distributions.
+
+**Random Forest**
+- Accuracy: 94.03%
+- Phishing precision: 0.97
+- Phishing recall: 0.89
+- Phishing F1-score: 0.92
+- False negatives: 2,294
+- False positives: 605
+
+**XGBoost**
+- Accuracy: 93.85%
+- Phishing precision: 0.97
+- Phishing recall: 0.89
+- Phishing F1-score: 0.92
+- False negatives: 2,259
+- False positives: 637
+
+**Observation:**
+
+Both models achieved comparable performance on the domain-based test set. Random Forest achieved slightly higher accuracy and fewer false positives, while XGBoost produced fewer false negatives.
+
+No final model selection was made because further validation is required.
