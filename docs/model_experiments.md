@@ -156,3 +156,23 @@ Used the same StratifiedGroupKFold splits as Random Forest to ensure a fair comp
 XGBoost achieved performance very similar to Random Forest across five domain-based folds. It had marginally higher accuracy, precision and F1-score, while Random Forest achieved marginally higher phishing recall.
 
 No final model selection was made because the differences are very small and additional validation is required.
+### Feature Selection Experiment — Removing dot_count
+
+Investigated the relationship between `dot_count` and `subdomain_count`.
+
+Their Pearson correlation was 0.986, indicating a very strong positive linear relationship.
+
+Compared Random Forest performance using five-fold domain-based cross-validation.
+
+| Metric | All 6 features | Without dot_count |
+|---|---:|---:|
+| Accuracy | 93.9036% | 93.9036% |
+| Precision | 96.4842% | 96.4832% |
+| Recall | 88.9684% | 88.9694% |
+| F1-score | 92.5733% | 92.5734% |
+
+**Observation:**
+
+Removing `dot_count` resulted in virtually unchanged model performance. This suggests that the feature contributes little additional predictive information when `subdomain_count` is already available.
+
+No permanent feature removal was made at this stage.
