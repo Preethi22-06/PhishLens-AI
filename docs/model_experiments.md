@@ -115,3 +115,44 @@ To evaluate generalization on unseen hostnames, I used `StratifiedGroupKFold` wi
 Both models achieved comparable performance on the domain-based test set. Random Forest achieved slightly higher accuracy and fewer false positives, while XGBoost produced fewer false negatives.
 
 No final model selection was made because further validation is required.
+### Random Forest — 5-Fold Domain-Based Cross-Validation
+
+Used StratifiedGroupKFold with five folds to evaluate generalization on unseen hostnames.
+
+**Average results:**
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 93.90% |
+| Phishing Precision | 96.48% |
+| Phishing Recall | 88.97% |
+| Phishing F1-score | 92.57% |
+
+**Fold accuracy:**
+- Fold 1: 93.84%
+- Fold 2: 93.87%
+- Fold 3: 93.96%
+- Fold 4: 93.92%
+- Fold 5: 93.93%
+
+**Observation:**
+
+The model demonstrated consistent performance across all five folds, with relatively little variation in accuracy. This provides stronger evidence of generalization than relying on a single train/test split.
+### XGBoost — 5-Fold Domain-Based Cross-Validation
+
+Used the same StratifiedGroupKFold splits as Random Forest to ensure a fair comparison.
+
+**Average results:**
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 93.91% |
+| Phishing Precision | 96.51% |
+| Phishing Recall | 88.96% |
+| Phishing F1-score | 92.58% |
+
+**Observation:**
+
+XGBoost achieved performance very similar to Random Forest across five domain-based folds. It had marginally higher accuracy, precision and F1-score, while Random Forest achieved marginally higher phishing recall.
+
+No final model selection was made because the differences are very small and additional validation is required.
